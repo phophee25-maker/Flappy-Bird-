@@ -1,0 +1,137 @@
+body{
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#87CEEB;
+    overflow:hidden;
+    font-family:Arial;
+}
+
+#game{
+    position:relative;
+    width:400px;
+    height:600px;
+   
+    background-image: url("background.png");
+    background-repeat: repeat-x;
+    background-size: auto 100%;
+    background-position: 0 0;
+  
+  animation: scrollbackground 17s linear infinite;
+  
+    overflow:hidden;
+    border:5px solid white;
+}
+
+#bird{
+    position:absolute;
+    width:60px;
+    height:50px;
+    left:80px;
+    top:250px;
+
+    background-image:url("bird2.png");
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+    background-color:transparent;
+}
+
+.pipe{
+    position:absolute;
+    width:70px;
+    right:-70px;
+    
+    background: linear-gradient(
+    to right,
+    #4CAF50,
+    #2E8B57,
+    #4CAF50
+    );
+    
+    border-left:3px solid #1B5E20;
+border-right:3px solid #1B5E20;
+
+box-sizing: border-box;
+}
+
+.pipe::before{
+  content: "";
+  position: absolute;
+  left: -5px;
+  width:80px;
+  height:20px;
+  
+  background: linear-gradient(
+  to right,
+  #4CAF50,
+    #2E8B57,
+    #4CAF50
+    );
+    
+    border:2px solid #1B5E20;
+    box-sizing:border-box;
+}
+
+.top{
+    top:0;
+}
+.top::before{
+  bottom:0;
+}
+
+.bottom{
+    bottom:0;
+}
+
+.bottom::before{
+  top:0;
+}
+
+#score{
+    position:absolute;
+    top:20px;
+    left:20px;
+    font-size:40px;
+    color:white;
+    font-weight:bold;
+    z-index:100;
+}
+
+#highScore{
+    position:absolute;
+    top:70px;
+    left:20px;
+    font-size:24px;
+    color:white;
+    font-weight:bold;
+    z-index:100;
+}
+
+#restart{
+    display:none;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    z-index:100;
+}
+
+button{
+    padding:12px 25px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+@keyframes scrollbackground{
+  
+  from{
+    background-position-x: 0;
+  }
+  to{
+    background-position-x: -800px;
+  }
+}
